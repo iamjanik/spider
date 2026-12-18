@@ -13,4 +13,4 @@ B) Auf dem Android-Tablet (in Chrome)
 3. Ab jetzt startet das Spiel über das Icon im Vollbild, auch ohne Internet.
 
 Hinweis: Bei einer neuen Version die Dateien im Repository ersetzen und in sw.js
-'spider-v1' auf 'spider-v2' ändern, damit das Tablet die neue Version lädt.
+'spider-v3' auf 'spider-v4' ändern, damit das Tablet die neue Version lädt.
