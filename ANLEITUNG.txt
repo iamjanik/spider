@@ -1,0 +1,18 @@
+Solitär auf dem Android-Tablet installieren
+
+A) Einmalig auf GitHub Pages hochladen (am Rechner)
+1. Neues Repository anlegen, z. B. "solitaer" (öffentlich) - oder das bestehende Repository weiterverwenden.
+2. ALLE Dateien aus diesem Ordner hochladen (index.html, manifest.webmanifest, sw.js und die PNG-Icons).
+   Alte Spider-Dateien werden dabei überschrieben.
+3. Repository > Settings > Pages > Branch "main", Ordner "/ (root)" > Save.
+4. Nach ca. 1 Minute ist das Spiel erreichbar unter:
+   https://DEIN-NAME.github.io/solitaer/
+
+B) Auf dem Android-Tablet (in Chrome)
+1. Die Adresse oben in Chrome öffnen und das Spiel einmal laden.
+2. Menü (drei Punkte oben rechts) > "App installieren" (oder "Zum Startbildschirm hinzufügen") > Installieren.
+3. Ab jetzt startet das Spiel über das Icon im Vollbild, auch ohne Internet.
+   Wurde vorher schon Spider installiert, die alte App löschen und neu installieren.
+
+Hinweis: Bei einer neuen Version die Dateien im Repository ersetzen und in sw.js
+'solitaer-v3' auf 'solitaer-v4' ändern, damit das Tablet die neue Version lädt.

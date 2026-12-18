@@ -3,63 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>Spider Solitär</title>
-<meta name="claude:search" content="Spider Solitär, ein Kartenspiel für Tablet, Handy und Browser, mit großen Karten und sehr einfacher Bedienung. Man ordnet Karten in zehn Spalten absteigend von König bis Ass und räumt so komplette Reihen ab. Grüner Filztisch, wählbar mit 1, 2 oder 4 Farben, mit Zurück-Knopf, Tipp-Funktion und Einstellungen für Hilfen.">
+<title>Solitär</title>
+<meta name="claude:search" content="Solitär (Klondike), das klassische Kartenspiel für Tablet, Handy und Browser. Sieben Spalten werden abwechselnd rot und schwarz aufgebaut, vier Ablageplätze oben links nehmen Ass bis König je Farbe auf, rechts liegt der Kartenstapel. Große Karten, einfache Bedienung, Zurück-Knopf, Tipp-Funktion und Einstellungen.">
 <meta name="theme-color" content="#0b5d3b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Spider">
+<meta name="apple-mobile-web-app-title" content="Solitär">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root{--felt:#0b5d3b;--felt2:#084a30;--ink:#111;--red:#c8102e}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
 body{background:radial-gradient(ellipse at 50% 20%,var(--felt),var(--felt2));height:100vh;height:100dvh;display:flex;flex-direction:column;--u:clamp(16px,2.3vmin,26px);color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation;padding:max(8px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+[hidden]{display:none!important}
 header{flex:none;width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*.5);max-width:1700px;margin:0 auto calc(var(--u)*.4)}
 .stats{flex:1;min-width:120px;font-size:var(--u);line-height:1.3}
-.help{flex:none;width:100%;max-width:1700px;margin:0 auto calc(var(--u)*.4);font-size:calc(var(--u)*.9);opacity:.85}
 .stats b{font-variant-numeric:tabular-nums}
+.help{flex:none;width:100%;max-width:1700px;margin:0 auto calc(var(--u)*.4);font-size:calc(var(--u)*.9);opacity:.85}
 button{font:inherit;font-size:var(--u);border:0;border-radius:calc(var(--u)*.6);padding:0 calc(var(--u)*.95);min-height:calc(var(--u)*2.9);background:#f3efe2;color:#1c3a2c;font-weight:600;cursor:pointer}
 button:disabled{opacity:.4;cursor:default}
 button:active:not(:disabled){transform:scale(.97)}
 .btns{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.4)}
 .icon{padding:0;width:calc(var(--u)*2.9);font-size:calc(var(--u)*1.5);line-height:1}
-.stock{background:#ffd54a;color:#3a2a00}
 #board{position:relative;flex:1;min-height:0;width:100%;max-width:1700px;margin:0 auto}
-.zone{position:absolute;top:0}
-.slot{position:absolute;border:2px dashed rgba(255,255,255,.28);border-radius:6px}
-.slot.dest{border-style:solid;border-color:#7dffa8;background:rgba(125,255,168,.15)}
-.card{position:absolute;border-radius:6px;background:#fbfaf6;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.5);overflow:hidden;border:1px solid rgba(0,0,0,.25)}
+.zone{position:absolute}
+.slot{position:absolute;border:2px dashed rgba(255,255,255,.28);border-radius:8px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.38);font-weight:700}
+.slot.dest{border-style:solid;border-color:#7dffa8;background:rgba(125,255,168,.18)}
+.card{position:absolute;border-radius:8px;background:#fbfaf6;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.5);overflow:hidden;border:1px solid rgba(0,0,0,.25)}
 .card.red{color:var(--red)}
 .card.down{background:repeating-linear-gradient(45deg,#1d4e89 0 4px,#2a64a8 4px 8px);border:1px solid #e8eef7}
-.card .tl{position:absolute;left:2px;top:1px;font-style:normal;font-weight:700;line-height:1.15;letter-spacing:-.5px;white-space:nowrap}
-.card .big{position:absolute;right:2px;bottom:1px;line-height:1;font-weight:400}
+.card .tl{position:absolute;left:3px;top:1px;font-style:normal;font-weight:700;line-height:1.15;letter-spacing:-.5px;white-space:nowrap}
+.card .big{position:absolute;right:3px;bottom:1px;line-height:1;font-weight:400}
+.card .cnt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:700;text-shadow:0 1px 3px #000}
+.card.inert{pointer-events:none}
 .card.sel{background:#fff1a8;outline:5px solid #ff9800;outline-offset:-1px;z-index:5;box-shadow:0 0 22px 6px rgba(255,152,0,.85),0 6px 12px rgba(0,0,0,.6);transform:translateY(-6px)}
-.card.dest{box-shadow:0 0 0 2px #7dffa8}
-#toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(0,0,0,.8);padding:12px 22px;border-radius:26px;font-size:20px;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.card.dest{box-shadow:0 0 0 4px #7dffa8,0 0 16px 4px rgba(125,255,168,.7)}
+#toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(0,0,0,.8);padding:12px 22px;border-radius:26px;font-size:20px;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
 #toast.on{opacity:1}
-[hidden]{display:none!important}
 #ov,#so{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px;z-index:10}
 #ov[hidden],#so[hidden]{display:none}
-.row{display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;font-size:21px;line-height:1.3;padding:10px 2px;border-bottom:1px solid #1c3a2c22}
-.row input{width:36px;height:36px;flex:none;accent-color:#0b5d3b}
 .box{background:#fbfaf6;color:#1c3a2c;border-radius:14px;padding:22px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px;max-height:92vh;overflow:auto;text-align:center}
 .box h2{margin:0;font-size:30px}
 .box p{margin:0 0 4px;opacity:.8;font-size:19px}
 .box button{background:#0b5d3b;color:#fff;padding:18px;font-size:22px}
 .box button.ghost{background:transparent;color:#1c3a2c;border:1px solid #1c3a2c55}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;font-size:21px;line-height:1.3;padding:10px 2px;border-bottom:1px solid #1c3a2c22}
+.row input{width:36px;height:36px;flex:none;accent-color:#0b5d3b}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header>
-  <button id="stock" class="stock">Austeilen (<span id="stockN">5</span>)</button>
-  <div class="stats">Reihen <b id="done">0</b> von 8 · Züge <b id="moves">0</b></div>
+  <div class="stats">Züge <b id="moves">0</b></div>
   <div class="btns"><button id="undo">↶ Zurück</button><button id="hint">💡 Tipp</button><button id="new">Neues Spiel</button><button id="set" class="icon" aria-label="Einstellungen" title="Einstellungen">⚙️</button></div>
 </header>
-<p class="help" id="help">Tippe eine Karte an: Gibt es nur einen Platz, springt sie dorthin. Mit „Tipp“ zeige ich dir einen guten Zug.</p>
+<p class="help" id="help">Tippe eine Karte an. Rechts oben deckst du mit dem Kartenstapel neue Karten auf.</p>
 <main id="board"></main>
 <div id="toast"></div>
 <div id="so" hidden>
@@ -67,17 +67,17 @@ button:active:not(:disabled){transform:scale(.97)}
     <h2>Einstellungen</h2>
     <label class="row"><span>Tipp-Knopf anzeigen</span><input type="checkbox" id="o-hint" data-k="hint"></label>
     <label class="row"><span>Mögliche Plätze grün anzeigen</span><input type="checkbox" id="o-dest" data-k="dest"></label>
-    <label class="row"><span>Karte springt von selbst, wenn es nur einen Platz gibt</span><input type="checkbox" id="o-auto" data-k="auto"></label>
+    <label class="row"><span>Karte springt von selbst an den besten Platz</span><input type="checkbox" id="o-auto" data-k="auto"></label>
     <label class="row"><span>Hilfetext oben anzeigen</span><input type="checkbox" id="o-help" data-k="help"></label>
+    <label class="row"><span>3 Karten auf einmal aufdecken</span><input type="checkbox" id="o-draw3" data-k="draw3"></label>
     <button id="so-close">Fertig</button>
   </div>
 </div>
 <div id="ov" hidden>
   <div class="box">
     <h2 id="ovT"></h2><p id="ovP"></p>
-    <button data-n="1">Leicht (1 Farbe)</button>
-    <button data-n="2">Mittel (2 Farben)</button>
-    <button data-n="4">Schwer (4 Farben)</button>
+    <button id="ovUndo" hidden>↶ Zurück</button>
+    <button id="start">Neues Spiel starten</button>
     <button id="cancel" class="ghost">Abbrechen</button>
   </div>
 </div>
@@ -85,156 +85,326 @@ button:active:not(:disabled){transform:scale(.97)}
 const SUITS=['♠','♥','♣','♦'], RANKS=['A','2','3','4','5','6','7','8','9','10','J','Q','K'], RED={1:true,3:true};
 const $=id=>document.getElementById(id);
 const board=$('board');
-let S=null, suits=1, sel=null, hintTo=null, hist=[], tt=0;
+let S=null, sel=null, hintTo=null, hintStock=false, hist=[], draws=0, tt=0, dt=0, deadIgnored=false, deadMode=false;
+let opt={hint:false,dest:false,auto:true,help:false,draw3:false};
 
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-let opt={hint:false,dest:false,auto:false,help:false};
-function loadOpt(){try{const d=JSON.parse(localStorage.getItem('spider-opt2'));if(d&&typeof d==='object')for(const k in opt)if(typeof d[k]==='boolean')opt[k]=d[k];}catch(e){}}
+function loadOpt(){try{const d=JSON.parse(localStorage.getItem('klondike-opt2'));if(d&&typeof d==='object')for(const k in opt)if(typeof d[k]==='boolean')opt[k]=d[k];}catch(e){}}
 function applyOpt(){
-  try{localStorage.setItem('spider-opt2',JSON.stringify(opt));}catch(e){}
+  try{localStorage.setItem('klondike-opt2',JSON.stringify(opt));}catch(e){}
   $('hint').hidden=!opt.hint;$('help').hidden=!opt.help;
   for(const k in opt)$('o-'+k).checked=opt[k];
 }
-function save(){try{localStorage.setItem('spider-v1',JSON.stringify({S,suits}));}catch(e){}}
+function save(){try{localStorage.setItem('klondike-v1',JSON.stringify(S));}catch(e){}}
+function won(){return S.f.every(p=>p.length===13);}
 function load(){
   try{
-    const d=JSON.parse(localStorage.getItem('spider-v1'));
-    if(d&&d.S&&Array.isArray(d.S.cols)&&d.S.cols.length===10&&d.S.done<8){S=d.S;suits=d.suits||1;hist=[];return true;}
+    const d=JSON.parse(localStorage.getItem('klondike-v1'));
+    if(d&&Array.isArray(d.t)&&d.t.length===7&&Array.isArray(d.f)&&d.f.length===4){S=d;hist=[];draws=0;return !won();}
   }catch(e){}
   return false;
 }
-function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1700);}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200);}
 function snap(){hist.push(JSON.stringify(S));if(hist.length>300)hist.shift();}
 
-function newGame(n){
-  suits=n;
-  const list=n===1?[0,0,0,0,0,0,0,0]:n===2?[0,0,0,0,1,1,1,1]:[0,1,2,3,0,1,2,3];
+// ===== Lösungs-Suche (alle Karten bekannt, auch die verdeckten) =====
+// Karten-Nr.: Farbe*13+Rang (Rang 0 = Ass). Farben 1 und 3 sind rot.
+function solveState(G,draw3,budget,rec){
+  const T0=G.t.map(c=>c.map(x=>x.s*13+x.r));
+  const st={t:T0,d:G.t.map(c=>c.filter(x=>!x.up).length),f:[0,0,0,0],
+    L:G.waste.map(x=>x.s*13+x.r).concat(G.stock.slice().reverse().map(x=>x.s*13+x.r)),k:G.waste.length};
+  G.f.forEach(p=>{if(p.length)st.f[p[0].s]=p.length;});
+  let nodes=0,over=false;const seen=new Set(),path=[];
+  const opp=(a,b)=>((a/13|0)&1)!==((b/13|0)&1);
+  const safe=(st,id)=>{const sf=(id/13)|0,r=id%13;if(st.f[sf]!==r)return false;if(r<=1)return true;const o=(sf&1)?0:1;return st.f[o]>=r&&st.f[o+2]>=r;};
+  const clone=a=>({t:a.t.map(c=>c.slice()),d:a.d.slice(),f:a.f.slice(),L:a.L.slice(),k:a.k});
+  const key=a=>{
+    const cols=a.t.map((c,i)=>a.d[i]+':'+c.join(',')).sort().join('|');
+    return cols+'#'+a.f.join(',')+'#'+(draw3?a.L.join(',')+'@'+a.k:a.L.slice().sort((x,y)=>x-y).join(','));
+  };
+  function autoSafe(a,out){
+    let moved=true;
+    while(moved){
+      moved=false;
+      for(let c=0;c<7;c++){
+        const col=a.t[c];
+        if(col.length&&a.d[c]<col.length){
+          const id=col[col.length-1];
+          if(safe(a,id)){col.pop();a.f[(id/13)|0]++;if(col.length&&a.d[c]===col.length)a.d[c]--;if(out)out.push({t:'tf',c});moved=true;}
+        }
+      }
+      if(draw3){
+        if(a.k>0){const id=a.L[a.k-1];if(safe(a,id)){a.L.splice(a.k-1,1);a.k--;a.f[(id/13)|0]++;if(out)out.push({t:'lf',id});moved=true;}}
+      }else{
+        for(let j=0;j<a.L.length;j++){const id=a.L[j];if(safe(a,id)){a.L.splice(j,1);a.f[(id/13)|0]++;if(out)out.push({t:'lf',id});moved=true;break;}}
+      }
+    }
+  }
+  function gen(a){
+    const mv=[],T=a.t;
+    const destFor=(id,from)=>{
+      const r=[];let e0=false;
+      for(let e=0;e<7;e++){
+        if(e===from)continue;
+        const col=T[e];
+        if(!col.length){if(id%13===12&&!e0){e0=true;r.push(e);}}
+        else{const top=col[col.length-1];if(top%13===id%13+1&&opp(top,id))r.push(e);}
+      }
+      return r;
+    };
+    for(let c=0;c<7;c++){
+      const col=T[c];
+      if(col.length&&a.d[c]<col.length){const id=col[col.length-1];if(a.f[(id/13)|0]===id%13)mv.push({p:0,t:'tf',c});}
+    }
+    if(draw3){if(a.k>0){const id=a.L[a.k-1];if(a.f[(id/13)|0]===id%13)mv.push({p:0,t:'lf',id,j:a.k-1});}}
+    else a.L.forEach((id,j)=>{if(a.f[(id/13)|0]===id%13)mv.push({p:0,t:'lf',id,j});});
+    for(let c=0;c<7;c++){
+      const col=T[c],len=col.length;
+      if(!len)continue;
+      let i=len-1;
+      while(i>a.d[c]&&col[i-1]%13-1===col[i]%13&&opp(col[i-1],col[i]))i--;
+      for(let i0=i;i0<len;i0++){
+        for(const e of destFor(col[i0],c)){
+          if(!T[e].length&&i0===0)continue;
+          const fl=i0===a.d[c]&&a.d[c]>0;
+          mv.push({p:fl?1:(i0===0?4:5),t:'tt',c,i:i0,e,fl});
+        }
+      }
+    }
+    if(draw3){if(a.k>0){const id=a.L[a.k-1];for(const e of destFor(id,-1))mv.push({p:2,t:'lt',id,j:a.k-1,e});}}
+    else a.L.forEach((id,j)=>{for(const e of destFor(id,-1))mv.push({p:2,t:'lt',id,j,e});});
+    if(draw3&&a.L.length)mv.push({p:6,t:'draw'});
+    for(let sf=0;sf<4;sf++){
+      const h=a.f[sf];if(h<=0)continue;
+      const r=h-1,o=(sf&1)?0:1;
+      if(r<=1||(a.f[o]>=r&&a.f[o+2]>=r))continue;
+      const id=sf*13+r;
+      for(const e of destFor(id,-1))mv.push({p:7,t:'fb',s:sf,id,e});
+    }
+    mv.sort((x,y)=>x.p-y.p);
+    return mv;
+  }
+  function apply(a,m){
+    const n=clone(a);
+    switch(m.t){
+      case'tf':{const col=n.t[m.c],id=col.pop();n.f[(id/13)|0]++;if(col.length&&n.d[m.c]===col.length)n.d[m.c]--;break;}
+      case'lf':{const id=n.L.splice(m.j,1)[0];if(draw3)n.k--;n.f[(id/13)|0]++;break;}
+      case'tt':{const seg=n.t[m.c].splice(m.i);n.t[m.e].push(...seg);if(m.fl)n.d[m.c]--;break;}
+      case'lt':{const id=n.L.splice(m.j,1)[0];if(draw3)n.k--;n.t[m.e].push(id);break;}
+      case'fb':{n.f[m.s]--;n.t[m.e].push(m.id);break;}
+      case'draw':{n.k=n.k<n.L.length?Math.min(n.k+3,n.L.length):0;break;}
+    }
+    return n;
+  }
+  function dfs(a){
+    if(a.f[0]===13&&a.f[1]===13&&a.f[2]===13&&a.f[3]===13)return true;
+    const kk=key(a);
+    if(seen.has(kk))return false;
+    if(++nodes>budget){over=true;return false;}
+    seen.add(kk);
+    for(const m of gen(a)){
+      const n=apply(a,m),extra=rec?[]:null;
+      autoSafe(n,extra);
+      const len=path.length;
+      if(rec){path.push(m);if(extra.length)path.push(...extra);}
+      if(dfs(n))return true;
+      if(over)return false;
+      if(rec)path.length=len;
+    }
+    return false;
+  }
+  const first=rec?[]:null;
+  autoSafe(st,first);
+  if(rec&&first.length)path.push(...first);
+  const ok=dfs(st);
+  solveState.path=path;solveState.nodes=nodes;
+  return ok?'win':(over?'unknown':'dead');
+}
+function makeDeal(){
   const deck=[];
-  for(const s of list)for(let r=0;r<13;r++)deck.push({s,r,up:false});
+  for(let s=0;s<4;s++)for(let r=0;r<13;r++)deck.push({s,r,up:false});
   shuffle(deck);
-  const cols=Array.from({length:10},()=>[]);
-  for(let i=0;i<54;i++)cols[i%10].push(deck[i]);
-  cols.forEach(c=>c[c.length-1].up=true);
-  S={cols,stock:deck.slice(54),done:0,moves:0};
-  hist=[];sel=null;save();render();
+  const t=Array.from({length:7},()=>[]);
+  let k=0;
+  for(let c=0;c<7;c++)for(let j=0;j<=c;j++)t[c].push(deck[k++]);
+  t.forEach(col=>col[col.length-1].up=true);
+  return {t,f:[[],[],[],[]],stock:deck.slice(k),waste:[],moves:0};
+}
+// Neues Spiel: es wird so lange neu gemischt, bis sich das Blatt lösen lässt
+function newGame(){
+  const t0=Date.now();let cand,tries=0;
+  do{
+    cand=makeDeal();tries++;
+    if(solveState(cand,opt.draw3,8000)==='win')break;
+  }while(tries<300&&Date.now()-t0<2500);
+  S=cand;
+  hist=[];sel=null;hintTo=null;hintStock=false;draws=0;deadIgnored=false;save();render();
 }
 
-// Ab Index i bis zum Ende: alle offen, gleiche Farbe, absteigend
-function isSeq(c,i){
-  const col=S.cols[c];
+// Folge in einer Spalte ab Index i: alle offen, abwechselnd rot/schwarz, absteigend
+function runOK(c,i){
+  const col=S.t[c];
   if(i<0||i>=col.length)return false;
   for(let k=i;k<col.length;k++){
     const cd=col[k];
     if(!cd.up)return false;
-    if(k>i){const p=col[k-1];if(cd.s!==p.s||cd.r!==p.r-1)return false;}
+    if(k>i){const p=col[k-1];if(cd.r!==p.r-1||!!RED[cd.s]===!!RED[p.s])return false;}
   }
   return true;
 }
-function canDrop(to,from,i){
-  if(to===from)return false;
-  const dest=S.cols[to],mv=S.cols[from][i];
-  if(!mv)return false;
-  if(dest.length===0)return i>0;
-  const top=dest[dest.length-1];
-  return top.up&&top.r===mv.r+1;
+function selCards(s){
+  if(s.z==='t')return S.t[s.c].slice(s.i);
+  if(s.z==='w')return S.waste.length?[S.waste[S.waste.length-1]]:[];
+  const p=S.f[s.c];return p.length?[p[p.length-1]]:[];
 }
-function autoTargets(c,i){
-  const ne=[];let empty=-1;
-  for(let t=0;t<10;t++){
-    if(!canDrop(t,c,i))continue;
-    if(S.cols[t].length)ne.push(t);else if(empty<0)empty=t;
+function selValid(s){return s.z==='t'?runOK(s.c,s.i):selCards(s).length===1;}
+function sameSel(a,b){return a.z===b.z&&a.c===b.c&&a.i===b.i;}
+function canT(s,c){
+  const m=selCards(s);
+  if(!m.length)return false;
+  if(s.z==='t'&&s.c===c)return false;
+  const d=S.t[c],f=m[0];
+  if(!d.length)return f.r===12&&!(s.z==='t'&&s.i===0);
+  const top=d[d.length-1];
+  return top.up&&top.r===f.r+1&&!!RED[top.s]!==!!RED[f.s];
+}
+function canF(s,p){
+  if(s.z==='f')return false;
+  const m=selCards(s);
+  if(m.length!==1)return false;
+  const f=m[0],d=S.f[p];
+  if(!d.length)return f.r===0;
+  const top=d[d.length-1];
+  return top.s===f.s&&top.r===f.r-1;
+}
+// mögliche Ziele (leere Plätze nur einmal)
+function dests(s){
+  const L=[];let ef=false,et=false;
+  for(let p=0;p<4;p++)if(canF(s,p)){if(!S.f[p].length){if(ef)continue;ef=true;}L.push({z:'f',c:p});}
+  for(let c=0;c<7;c++)if(canT(s,c)){if(!S.t[c].length){if(et)continue;et=true;}L.push({z:'t',c});}
+  return L;
+}
+// bester Platz: erst Ablageplatz oben, dann längste Spalte, bei Gleichstand die nähere
+function bestTarget(s){
+  for(let p=0;p<4;p++)if(canF(s,p))return{z:'f',c:p};
+  const from=s.z==='t'?s.c:5;
+  let best=null;
+  for(let c=0;c<7;c++){
+    if(!canT(s,c))continue;
+    const len=S.t[c].length,dist=Math.abs(c-from);
+    if(!best||len>best.len||(len===best.len&&dist<best.dist))best={c,len,dist};
   }
-  return ne.length?ne:(empty>=0?[empty]:[]);
+  return best?{z:'t',c:best.c}:null;
 }
-function hint(){
-  if(!S)return;
-  let best=null,bs=0;
-  for(let c=0;c<10;c++){
-    const col=S.cols[c];
-    for(let i=0;i<col.length;i++){
-      if(!isSeq(c,i))continue;
-      if(i>0&&col[i-1].up&&col[i-1].s===col[i].s&&col[i-1].r===col[i].r+1)continue;
-      const flip=i>0&&!col[i-1].up;
-      for(let t=0;t<10;t++){
-        if(!canDrop(t,c,i))continue;
-        const dest=S.cols[t];
-        const suitMatch=dest.length>0&&dest[dest.length-1].s===col[i].s;
-        if(!suitMatch&&!flip)continue;
-        const sc=(suitMatch?4:0)+(flip?3:0)+(dest.length?1:0);
-        if(sc>bs){bs=sc;best=[c,i,t];}
-      }
-    }
-  }
-  if(!best){toast(S.stock.length?'Kein guter Zug mehr. Tippe auf „Austeilen“.':'Kein guter Zug mehr. Probiere „Zurück“.');return;}
-  sel={c:best[0],i:best[1]};hintTo=best[2];render();toast('Diese Karten auf den grünen Platz legen');
-}
-function flipTop(c){const col=S.cols[c];if(col.length&&!col[col.length-1].up)col[col.length-1].up=true;}
-function collect(){
-  let got=false;
-  for(let c=0;c<10;c++){
-    const col=S.cols[c];
-    if(col.length<13)continue;
-    const base=col.length-13;
-    let ok=true;
-    for(let k=0;k<13;k++){const cd=col[base+k];if(!cd.up||cd.s!==col[base].s||cd.r!==12-k){ok=false;break;}}
-    if(ok){col.splice(base,13);S.done++;flipTop(c);got=true;}
-  }
-  return got;
-}
+function flipTop(c){const col=S.t[c];if(col.length&&!col[col.length-1].up)col[col.length-1].up=true;}
 function afterAction(){
-  const got=collect();
-  sel=null;save();render();
-  if(S.done===8)showMenu(true);
-  else if(got)toast('Reihe abgelegt!');
+  sel=null;hintTo=null;hintStock=false;save();render();
+  if(won())showMenu(true);else scheduleDeadCheck();
 }
-function move(from,i,to){
+function scheduleDeadCheck(){clearTimeout(dt);dt=setTimeout(deadCheck,250);}
+function deadCheck(){
+  if(!S||deadIgnored||won()||!$('ov').hidden||!$('so').hidden)return;
+  if(solveState(S,opt.draw3,6000)==='dead')showDead();
+}
+function move(s,d){
   snap();
-  const seq=S.cols[from].splice(i);
-  S.cols[to].push(...seq);
-  flipTop(from);
-  S.moves++;
+  let cards;
+  if(s.z==='t')cards=S.t[s.c].splice(s.i);
+  else if(s.z==='w')cards=[S.waste.pop()];
+  else cards=[S.f[s.c].pop()];
+  if(d.z==='t')S.t[d.c].push(...cards);else S.f[d.c].push(...cards);
+  if(s.z==='t')flipTop(s.c);
+  S.moves++;draws=0;
   afterAction();
 }
-function deal(){
-  if(!S||!S.stock.length)return;
-  if(S.cols.some(c=>c.length===0)){toast('Erst alle Spalten füllen');return;}
+function draw(){
   snap();
-  for(let c=0;c<10;c++){const cd=S.stock.pop();cd.up=true;S.cols[c].push(cd);}
-  S.moves++;
+  if(S.stock.length){
+    const n=Math.min(opt.draw3?3:1,S.stock.length);
+    for(let j=0;j<n;j++){const c=S.stock.pop();c.up=true;S.waste.push(c);}
+  }else if(S.waste.length){
+    while(S.waste.length){const c=S.waste.pop();c.up=false;S.stock.push(c);}
+  }else{hist.pop();return;}
+  S.moves++;draws++;
   afterAction();
 }
 function undo(){
   if(!hist.length)return;
-  S=JSON.parse(hist.pop());sel=null;save();render();
+  S=JSON.parse(hist.pop());sel=null;hintTo=null;hintStock=false;draws=0;deadIgnored=false;save();render();
+}
+
+function show(s,d,msg){sel=s;hintTo=d;hintStock=false;render();toast(msg);}
+function hint(){
+  if(!S)return;
+  sel=null;hintTo=null;hintStock=false;
+  const srcs=[];
+  if(S.waste.length)srcs.push({z:'w'});
+  for(let c=0;c<7;c++){const n=S.t[c].length;if(n&&S.t[c][n-1].up)srcs.push({z:'t',c,i:n-1});}
+  for(const s of srcs)for(let p=0;p<4;p++)if(canF(s,p))return show(s,{z:'f',c:p},'Diese Karte nach oben auf einen Ablageplatz legen');
+  for(let c=0;c<7;c++){
+    const col=S.t[c];
+    for(let i=1;i<col.length;i++){
+      if(col[i].up&&!col[i-1].up){
+        const s={z:'t',c,i};
+        const d=runOK(c,i)?dests(s).find(x=>x.z==='t'):null;
+        if(d)return show(s,d,'Diese Karten verschieben, dann wird eine neue Karte aufgedeckt');
+      }
+    }
+  }
+  if(S.waste.length){
+    const s={z:'w'},d=dests(s).find(x=>x.z==='t');
+    if(d)return show(s,d,'Diese Karte vom Stapel ins Spiel legen');
+  }
+  if((S.stock.length||S.waste.length>1)&&draws<S.stock.length+S.waste.length+2){
+    hintStock=true;render();toast('Tippe auf den Kartenstapel rechts oben');return;
+  }
+  render();toast('Kein guter Zug mehr gefunden. Probiere „Zurück“.');
 }
 
 function render(){
   if(!S)return;
-  $('done').textContent=S.done;$('moves').textContent=S.moves;
-  const deals=Math.ceil(S.stock.length/10);
-  $('stockN').textContent=deals;$('stock').disabled=!deals;$('undo').disabled=!hist.length;
-  const W=board.clientWidth,gap=Math.max(2,Math.round(W/120));
-  const avail=Math.max(board.clientHeight-6,200);
-  const cw=Math.min(170,Math.floor(avail/5.3),Math.floor((W-gap*9)/10)),ch=Math.round(cw*1.45);
-  const x0=Math.round((W-(cw*10+gap*9))/2);
+  $('moves').textContent=S.moves;
+  $('undo').disabled=!hist.length;
+  const W=board.clientWidth,gap=Math.max(6,Math.round(W/90));
+  const avail=Math.max(board.clientHeight-6,240);
+  const cw=Math.min(170,Math.floor((W-gap*6)/7),Math.floor(avail/6.2)),ch=Math.round(cw*1.45);
+  const x0=Math.round((W-(cw*7+gap*6))/2),X=c=>x0+c*(cw+gap);
+  const yT=ch+Math.round(ch*0.14),availT=Math.max(avail-yT,ch*2);
   const fuB=ch*0.4,fdB=ch*0.16,fs=Math.round(cw*0.40*10)/10;
   let need=ch;
-  S.cols.forEach(col=>{let h=0;for(let k=0;k<col.length-1;k++)h+=col[k].up?fuB:fdB;need=Math.max(need,h+ch);});
-  const f=need>avail?Math.max(0.35,(avail-ch)/(need-ch)):1;
+  S.t.forEach(col=>{let h=0;for(let k=0;k<col.length-1;k++)h+=col[k].up?fuB:fdB;need=Math.max(need,h+ch);});
+  const f=need>availT?Math.max(0.25,(availT-ch)/(need-ch)):1;
   const fsE=Math.max(11,Math.min(fs,Math.round(fuB*f*0.82)));
   const H=Math.round(avail+6);
+  const showD=(z,c)=>!!sel&&(hintTo?(hintTo.z===z&&hintTo.c===c):(opt.dest&&(z==='t'?canT(sel,c):canF(sel,c))));
+  const card=(cd,z,c,i,x,y,cls,fz)=>`<div class="card${cd.up?'':' down'}${RED[cd.s]?' red':''}${cls||''}"${z?` data-z="${z}" data-c="${c}"`:''}${i>=0?` data-i="${i}"`:''} style="left:${x}px;top:${Math.round(y)}px;width:${cw}px;height:${ch}px">`
+    +(cd.up?`<i class="tl" style="font-size:${fz}px">${RANKS[cd.r]}${SUITS[cd.s]}</i><b class="big" style="font-size:${Math.round(cw*0.6)}px">${SUITS[cd.s]}</b>`:'')+`</div>`;
   let h='';
-  for(let c=0;c<10;c++){
-    const x=x0+c*(cw+gap),col=S.cols[c];
-    const isDest=!!sel&&canDrop(c,sel.c,sel.i)&&(hintTo===null?opt.dest:hintTo===c);
-    h+=`<div class="zone" data-c="${c}" style="left:${x}px;width:${cw}px;height:${H}px"></div>`;
-    if(!col.length)h+=`<div class="slot${isDest?' dest':''}" data-c="${c}" style="left:${x}px;top:0;width:${cw}px;height:${ch}px"></div>`;
-    let y=0;
+  // Ablageplätze oben links
+  for(let p=0;p<4;p++){
+    const pile=S.f[p],x=X(p),d=showD('f',p);
+    h+=`<div class="slot${d&&!pile.length?' dest':''}" data-z="f" data-c="${p}" style="left:${x}px;top:0;width:${cw}px;height:${ch}px"><span style="font-size:${Math.round(cw*.5)}px">A</span></div>`;
+    if(pile.length)h+=card(pile[pile.length-1],'f',p,-1,x,0,(sel&&sel.z==='f'&&sel.c===p?' sel':'')+(d?' dest':''),fs);
+  }
+  // Kartenstapel rechts oben
+  if(S.stock.length)h+=`<div class="card down${hintStock?' dest':''}" data-z="s" data-c="0" style="left:${X(6)}px;top:0;width:${cw}px;height:${ch}px"><i class="cnt" style="font-size:${Math.round(cw*.34)}px">${S.stock.length}</i></div>`;
+  else h+=`<div class="slot${hintStock?' dest':''}" data-z="s" data-c="0" style="left:${X(6)}px;top:0;width:${cw}px;height:${ch}px"><span style="font-size:${Math.round(cw*.55)}px">${S.waste.length?'↻':''}</span></div>`;
+  // aufgedeckte Karten daneben
+  const n=Math.min(opt.draw3?3:1,S.waste.length),off=Math.round(cw*0.3);
+  if(!n)h+=`<div class="slot" style="left:${X(5)}px;top:0;width:${cw}px;height:${ch}px"></div>`;
+  for(let k=0;k<n;k++){
+    const cd=S.waste[S.waste.length-n+k],top=k===n-1,x=X(5)-(n-1-k)*off;
+    h+=card(cd,top?'w':'',0,-1,x,0,top?(sel&&sel.z==='w'?' sel':''):' inert',fs);
+  }
+  // Spalten
+  for(let c=0;c<7;c++){
+    const col=S.t[c],x=X(c),d=showD('t',c);
+    h+=`<div class="zone" data-z="t" data-c="${c}" style="left:${x}px;top:${yT}px;width:${cw}px;height:${Math.max(H-yT,ch)}px"></div>`;
+    if(!col.length)h+=`<div class="slot${d?' dest':''}" data-z="t" data-c="${c}" style="left:${x}px;top:${yT}px;width:${cw}px;height:${ch}px"><span style="font-size:${Math.round(cw*.5)}px">K</span></div>`;
+    let y=yT;
     col.forEach((cd,k)=>{
-      const cls='card'+(cd.up?'':' down')+(RED[cd.s]?' red':'')+(sel&&sel.c===c&&k>=sel.i?' sel':'')+(isDest&&k===col.length-1?' dest':'');
-      h+=`<div class="${cls}" data-c="${c}" data-i="${k}" style="left:${x}px;top:${Math.round(y)}px;width:${cw}px;height:${ch}px">`
-        +(cd.up?`<i class="tl" style="font-size:${fsE}px">${RANKS[cd.r]}${SUITS[cd.s]}</i><b class="big" style="font-size:${Math.round(cw*0.6)}px">${SUITS[cd.s]}</b>`:'')
-        +`</div>`;
+      const cls=(sel&&sel.z==='t'&&sel.c===c&&k>=sel.i?' sel':'')+(d&&k===col.length-1?' dest':'');
+      h+=card(cd,'t',c,k,x,y,cls,fsE);
       y+=(cd.up?fuB:fdB)*f;
     });
   }
@@ -243,45 +413,54 @@ function render(){
 
 board.addEventListener('click',e=>{
   if(!S||!$('ov').hidden||!$('so').hidden)return;
-  const el=e.target.closest('[data-c]');
+  const el=e.target.closest('[data-z]');
   if(!el)return;
-  const c=+el.dataset.c,i=el.dataset.i!==undefined?+el.dataset.i:-1;
-  hintTo=null;
+  const z=el.dataset.z,c=+el.dataset.c,i=el.dataset.i!==undefined?+el.dataset.i:-1;
+  hintTo=null;hintStock=false;
+  if(z==='s'){draw();return;}
   if(sel){
-    if(canDrop(c,sel.c,sel.i)){const f=sel.c,k=sel.i;move(f,k,c);return;}
-    if(i>=0&&!(c===sel.c&&i===sel.i)&&isSeq(c,i)){sel={c,i};render();return;}
-    sel=null;render();return;
+    if(z==='t'&&canT(sel,c)){move(sel,{z:'t',c});return;}
+    if(z==='f'&&canF(sel,c)){move(sel,{z:'f',c});return;}
   }
-  if(i>=0&&isSeq(c,i)){
-    const d=autoTargets(c,i);
-    if(d.length===0){toast('Diese Karte kann gerade nirgends hin.');return;}
-    if(opt.auto&&d.length===1){move(c,i,d[0]);return;}
-    sel={c,i};render();
+  const ns=z==='t'?(i>=0?{z:'t',c,i}:null):z==='w'?{z:'w'}:{z:'f',c};
+  if(ns&&selValid(ns)&&!(sel&&sameSel(sel,ns))){
+    const d=dests(ns);
+    if(!d.length){sel=null;render();toast('Diese Karte kann gerade nirgends hin.');return;}
+    if(opt.auto&&ns.z!=='f'){move(ns,bestTarget(ns));return;}
+    sel=ns;render();return;
   }
+  sel=null;render();
 });
-$('stock').addEventListener('click',deal);
 $('undo').addEventListener('click',undo);
 $('hint').addEventListener('click',hint);
+$('new').addEventListener('click',()=>showMenu(false));
 $('set').addEventListener('click',()=>{$('so').hidden=false;});
 $('so-close').addEventListener('click',()=>{$('so').hidden=true;});
 $('so').addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){opt[k]=e.target.checked;applyOpt();render();}});
-$('new').addEventListener('click',()=>showMenu(false));
 $('ov').addEventListener('click',e=>{
-  const n=e.target.dataset&&e.target.dataset.n;
-  if(n){$('ov').hidden=true;newGame(+n);}
-  else if(e.target.id==='cancel'){$('ov').hidden=true;}
+  if(e.target.id==='start'){$('ov').hidden=true;newGame();}
+  else if(e.target.id==='ovUndo'){$('ov').hidden=true;undo();}
+  else if(e.target.id==='cancel'){$('ov').hidden=true;if(deadMode)deadIgnored=true;}
 });
+function showDead(){
+  deadMode=true;
+  $('ovT').textContent='Keine Züge mehr';
+  $('ovP').textContent='Dieses Spiel lässt sich nicht mehr lösen.';
+  $('ovUndo').hidden=false;$('cancel').hidden=false;$('cancel').textContent='Trotzdem weiterspielen';
+  $('ov').hidden=false;
+}
 function showMenu(win){
+  deadMode=false;$('ovUndo').hidden=true;$('cancel').textContent='Abbrechen';
   $('ovT').textContent=win?'Geschafft! 🎉':'Neues Spiel';
-  $('ovP').textContent=win?`Alle 8 Reihen in ${S.moves} Zügen. Sehr gut!`:'Wie schwer soll es sein?';
-  $('cancel').hidden=win||!S;
+  $('ovP').textContent=win?`Alle Karten abgelegt in ${S.moves} Zügen. Sehr gut!`:'Das aktuelle Spiel geht dabei verloren.';
+  $('cancel').hidden=win;
   $('ov').hidden=false;
 }
 let rt=0;
 window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,80);});
 
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-loadOpt();applyOpt();if(load())render();else showMenu(false);
+loadOpt();applyOpt();if(load())render();else newGame();
 </script>
 </body>
 </html>
